@@ -1,0 +1,197 @@
+#laboratorio
+
+def obtener_valor():
+    while True:
+        try:
+            return float(input("Ingrese el valor: "))
+        except:
+            print("Error: ingrese un número válido")
+
+
+def convertir_longitud(valor, origen, destino):
+    factores = {
+        "1": 1,        
+        "2": 1000,    
+        "3": 0.3048,   
+        "4": 0.0254   
+    }
+    metros = valor * factores[origen]
+    return metros / factores[destino]
+
+
+def convertir_superficie(valor, origen, destino):
+    factores = {
+        "1": 1,       
+        "2": 10000,    
+        "3": 0.092903, 
+        "4": 0.0001    
+    }
+    m2 = valor * factores[origen]
+    return m2 / factores[destino]
+
+
+def convertir_volumen(valor, origen, destino):
+    factores = {
+        "1": 1,        
+        "2": 0.001,    
+        "3": 0.0283168,
+        "4": 1e-6      
+    }
+    m3 = valor * factores[origen]
+    return m3 / factores[destino]
+
+
+def convertir_masa(valor, origen, destino):
+    factores = {
+        "1": 1,        
+        "2": 0.001,    
+        "3": 0.453592  
+    }
+    kg = valor * factores[origen]
+    return kg / factores[destino]
+
+
+def menu_longitud():
+    while True:
+        print("\n--- LONGITUD ---")
+        print("1. Metros")
+        print("2. Kilómetros")
+        print("3. Pies")
+        print("4. Pulgadas")
+        print("5. Volver")
+
+        origen = input("Unidad de origen: ")
+        if origen == "5":
+            break
+        if origen not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        destino = input("Unidad de destino: ")
+        if destino not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        valor = obtener_valor()
+        resultado = convertir_longitud(valor, origen, destino)
+
+        print("Resultado:", round(resultado, 4))
+
+        if input("¿Otra conversión? (s/n): ").lower() != "s":
+            break
+
+
+def menu_superficie():
+    while True:
+        print("\n--- SUPERFICIE ---")
+        print("1. m²")
+        print("2. hectáreas")
+        print("3. pies²")
+        print("4. cm²")
+        print("5. Volver")
+
+        origen = input("Unidad de origen: ")
+        if origen == "5":
+            break
+        if origen not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        destino = input("Unidad de destino: ")
+        if destino not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        valor = obtener_valor()
+        resultado = convertir_superficie(valor, origen, destino)
+
+        print("Resultado:", round(resultado, 4))
+
+        if input("¿Otra conversión? (s/n): ").lower() != "s":
+            break
+
+
+def menu_volumen():
+    while True:
+        print("\n--- VOLUMEN ---")
+        print("1. m³")
+        print("2. litros")
+        print("3. pies³")
+        print("4. cm³")
+        print("5. Volver")
+
+        origen = input("Unidad de origen: ")
+        if origen == "5":
+            break
+        if origen not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        destino = input("Unidad de destino: ")
+        if destino not in ["1","2","3","4"]:
+            print("Opción inválida")
+            continue
+
+        valor = obtener_valor()
+        resultado = convertir_volumen(valor, origen, destino)
+
+        print("Resultado:", round(resultado, 4))
+
+        if input("¿Otra conversión? (s/n): ").lower() != "s":
+            break
+
+
+def menu_masa():
+    while True:
+        print("\n--- MASA ---")
+        print("1. Kilogramos")
+        print("2. Gramos")
+        print("3. Libras")
+        print("4. Volver")
+
+        origen = input("Unidad de origen: ")
+        if origen == "4":
+            break
+        if origen not in ["1","2","3"]:
+            print("Opción inválida")
+            continue
+
+        destino = input("Unidad de destino: ")
+        if destino not in ["1","2","3"]:
+            print("Opción inválida")
+            continue
+
+        valor = obtener_valor()
+        resultado = convertir_masa(valor, origen, destino)
+
+        print("Resultado:", round(resultado, 4))
+
+        if input("¿Otra conversión? (s/n): ").lower() != "s":
+            break
+
+def menu_principal():
+    while True:
+        print("\n=== MENÚ PRINCIPAL ===")
+        print("1. Longitud")
+        print("2. Superficie")
+        print("3. Volumen")
+        print("4. Masa")
+        print("5. Salir")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            menu_longitud()
+        elif opcion == "2":
+            menu_superficie()
+        elif opcion == "3":
+            menu_volumen()
+        elif opcion == "4":
+            menu_masa()
+        elif opcion == "5":
+            print("Programa finalizado.")
+            break
+        else:
+            print("Opción inválida")
+
+menu_principal()
